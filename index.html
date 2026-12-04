@@ -481,6 +481,7 @@
     </section>
 
     <!-- 5. BÖLÜM 3: İNTERAKTİF KOKPİT — START/STOP, GAZ TEPKİSİ & FAR SİMÜLATÖRÜ -->
+     
     <section id="kokpit" class="py-20 sm:py-28 border-t border-white/[0.06] relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
@@ -548,6 +549,7 @@
                     </div>
 
                     <!-- Sağ: BMW Engine Start/Stop Butonu & Gaz Pedalı (5 Kolon) -->
+                     
                     <div class="lg:col-span-5 flex flex-col items-center justify-center text-center space-y-8 py-4">
                         
                         <div>
@@ -934,11 +936,9 @@
             let lightsOn = false;
             let currentRpm = 0;
             let targetRpm = 0;
-            let audioCtx = null;
-            let oscMain = null;
-            let oscSub = null;
-            let filterNode = null;
-            let gainNode = null;
+            const engineAudio = new Audio("./audio/engine-start.mp3");
+            engineAudio.loop = false;
+            engineAudio.volume = 0.6;
 
             function setHeadlights(state) {
                 lightsOn = state;
@@ -964,47 +964,17 @@
             }
 
             toggleLightsBtn.addEventListener('click', () => setHeadlights(!lightsOn));
+function initWebAudioEngine() {
+    engineAudio.currentTime = 0;
+    engineAudio.play().catch(error => {
+        console.log("Motor sesi çalınamadı:", error);
+    });
+}
 
-            function initWebAudioEngine() {
-                try {
-                    const AudioContext = window.AudioContext || window.webkitAudioContext;
-                    audioCtx = new AudioContext();
-                    oscMain = audioCtx.createOscillator();
-                    oscSub = audioCtx.createOscillator();
-                    filterNode = audioCtx.createBiquadFilter();
-                    gainNode = audioCtx.createGain();
-
-                    oscMain.type = 'sawtooth';
-                    oscSub.type = 'triangle';
-                    oscMain.frequency.value = 36;
-                    oscSub.frequency.value = 18;
-
-                    filterNode.type = 'lowpass';
-                    filterNode.frequency.value = 130;
-
-                    gainNode.gain.value = 0.08;
-
-                    oscMain.connect(filterNode);
-                    oscSub.connect(filterNode);
-                    filterNode.connect(gainNode);
-                    gainNode.connect(audioCtx.destination);
-
-                    oscMain.start();
-                    oscSub.start();
-                } catch (e) {}
-            }
-
-            function stopWebAudioEngine() {
-                if (audioCtx) {
-                    try {
-                        oscMain.stop();
-                        oscSub.stop();
-                        audioCtx.close();
-                    } catch (e) {}
-                    audioCtx = null;
-                }
-            }
-
+function stopWebAudioEngine() {
+    engineAudio.pause();
+    engineAudio.currentTime = 0;
+}
             // Telemetri Döngüsü
             setInterval(() => {
                 currentRpm += (targetRpm - currentRpm) * 0.14;
@@ -1071,12 +1041,16 @@
                 targetRpm = 6500;
                 liveTelemetryBadge.textContent = 'SPORT+ // YÜKSEK DEVİR';
                 liveTelemetryBadge.classList.replace('text-mSky', 'text-mCrimson');
+                engineAudio.playbackRate = 1.5;
+                engineAudio.volume = 0.9;
             };
             const releaseGas = () => {
                 if (!engineOn) return;
                 targetRpm = 850;
                 liveTelemetryBadge.textContent = 'ACTIVE // MOTOR ÇALIŞIYOR';
                 liveTelemetryBadge.classList.replace('text-mCrimson', 'text-mSky');
+                engineAudio.playbackRate = 1;
+                engineAudio.volume = 0.6;
             };
 
             throttleBtn.addEventListener('mousedown', pressGas);
