@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>03 DZ 320 — BMW E90</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Syne, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Syne"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        carbon: '#07080A',
+                        surface: '#0E1015',
+                        elevated: '#151821',
+                        titanium: '#E2E8F0',
+                        mSky: '#009ADA',
+                        mCobalt: '#0066B1',
+                        mCrimson: '#E2231A',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #07080A;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* İnce M-Performance Üç Renk Çizgisi */
+        .m-tri-line {
+            background: linear-gradient(90deg, #009ADA 0%, #009ADA 33.33%, #0066B1 33.33%, #0066B1 66.66%, #E2231A 66.66%, #E2231A 100%);
+        }
+
+        /* Fırçalanmış Metal & Karbon Yüzeyler */
+        .editorial-card {
+            background: linear-gradient(145deg, rgba(21, 24, 33, 0.85) 0%, rgba(14, 16, 21, 0.95) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .editorial-card:hover {
+            border-color: rgba(226, 232, 240, 0.22);
+            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.85);
+        }
+
+        /* Izgara Arka Plan Dokusu */
+        .bg-grid-pattern {
+            background-size: 48px 48px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        }
+
+        /* Motor Çalışınca Titreşim */
+        @keyframes idleVibration {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(-1px, 1px); }
+            50% { transform: translate(1px, -1px); }
+            75% { transform: translate(-1px, -0.5px); }
+        }
+        .engine-vibrating {
+            animation: idleVibration 0.11s infinite;
+        }
+
+        /* Far Parlama Efekti (Fotoğraf Üzerinde) */
+        .headlight-flare {
+            background: radial-gradient(circle, rgba(235, 248, 255, 0.95) 0%, rgba(140, 210, 255, 0.45) 35%, transparent 70%);
+            mix-blend-mode: screen;
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+        .foglight-flare {
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(200, 235, 255, 0.4) 40%, transparent 72%);
+            mix-blend-mode: screen;
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        /* Scroll Reveal */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Sertifika / Mühür Parıltısı */
+        .certificate-border {
+            background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(0,154,218,0.3) 35%, rgba(226,35,26,0.3) 65%, rgba(255,255,255,0.12) 100%);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #07080A; }
+        ::-webkit-scrollbar-thumb { background: #1E2430; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0066B1; }
+    </style>
+</head>
+<body class="bg-grid-pattern antialiased selection:bg-mCobalt selection:text-white">
+
+    <!-- En Üst M-Performance Şeridi -->
+    <div class="fixed top-0 left-0 right-0 h-[3px] m-tri-line z-50"></div>
+
+    <!-- 1. MİNİMALİST ÜST BAR -->
+    <header class="fixed top-[3px] left-0 right-0 z-40 bg-carbon/80 backdrop-blur-xl border-b border-white/[0.06]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            
+            <!-- Sol: TR | 03 DZ 320 Plaka Rozeti -->
+            <a href="#top" class="flex items-center gap-3 group">
+                <div class="inline-flex items-center bg-white rounded-[5px] overflow-hidden border border-gray-300 shadow-md h-8 transition-transform duration-300 group-hover:scale-105">
+                    <div class="bg-[#003399] text-white h-full px-1.5 flex items-end pb-1">
+                        <span class="text-[8px] font-bold tracking-tighter leading-none">TR</span>
+                    </div>
+                    <span class="px-2.5 font-mono font-bold text-xs sm:text-sm tracking-wider text-gray-950">03 DZ 320</span>
+                </div>
+                <div class="hidden sm:block h-4 w-[1px] bg-white/15"></div>
+                <span class="hidden sm:inline-block font-display font-bold text-xs tracking-[0.2em] text-gray-300 uppercase">E90 LCI Edition</span>
+            </a>
+
+            <!-- Orta: Hızlı Navigasyon -->
+            <nav class="hidden lg:flex items-center gap-8 text-xs font-medium tracking-wider uppercase text-gray-400">
+                <a href="#hikaye" class="hover:text-white transition-colors">Hikaye</a>
+                <a href="#teknik" class="hover:text-white transition-colors">Teknik Veri</a>
+                <a href="#kokpit" class="hover:text-white transition-colors">Kokpit & Start</a>
+                <a href="#galeri" class="hover:text-white transition-colors">Galeri</a>
+                <a href="#ozel-not" class="hover:text-white transition-colors">Özel Not</a>
+            </nav>
+
+            <!-- Sağ: Canlı Motor Durum Hapı & Mobil Menü -->
+            <div class="flex items-center gap-3">
+                <a href="#kokpit" id="navEnginePill" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-white/10 text-[11px] font-mono text-gray-400 hover:border-white/25 transition-all">
+                    <span id="navStatusDot" class="w-2 h-2 rounded-full bg-gray-600"></span>
+                    <span id="navStatusLabel">MOTOR: KAPALI</span>
+                </a>
+
+                <button id="mobileNavToggle" class="lg:hidden p-2 rounded-lg bg-surface border border-white/10 text-gray-300 hover:text-white" aria-label="Menü">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobil Menü -->
+        <div id="mobileNavDrawer" class="hidden lg:hidden bg-surface/95 backdrop-blur-2xl border-b border-white/10 px-6 py-4 space-y-3">
+            <a href="#hikaye" class="block py-1.5 text-sm font-medium text-gray-300 hover:text-white mobile-nav-item">01. Hikaye & Karakter</a>
+            <a href="#teknik" class="block py-1.5 text-sm font-medium text-gray-300 hover:text-white mobile-nav-item">02. Teknik Veri & Donanım</a>
+            <a href="#kokpit" class="block py-1.5 text-sm font-medium text-gray-300 hover:text-white mobile-nav-item">03. Kokpit & Start/Stop</a>
+            <a href="#galeri" class="block py-1.5 text-sm font-medium text-gray-300 hover:text-white mobile-nav-item">04. Sinematik Galeri</a>
+            <a href="#ozel-not" class="block py-1.5 text-sm font-semibold text-mSky mobile-nav-item">05. Sana Özel Hediye Notu</a>
+        </div>
+    </header>
+
+    <!-- 2. EDITORIAL SPLIT HERO (ASİMETRİK DERGİ KAPAĞI GİRİŞİ) -->
+    <section id="top" class="pt-28 pb-16 sm:pt-36 sm:pb-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Sol Kolon: Tipografi & Telemetri Özeti (5 Kolon) -->
+                <div class="lg:col-span-5 space-y-7">
+                    <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-surface border border-white/10">
+                        <span class="flex h-2.5 w-4 rounded-[2px] overflow-hidden">
+                            <span class="w-1/3 bg-mSky"></span>
+                            <span class="w-1/3 bg-mCobalt"></span>
+                            <span class="w-1/3 bg-mCrimson"></span>
+                        </span>
+                        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-gray-300">Özel Koleksiyon • Sayı 01</span>
+                    </div>
+
+                    <div>
+                        <p class="font-mono text-xs sm:text-sm tracking-[0.25em] text-mSky uppercase mb-2">Bavyera Mühendisliği & Tutku</p>
+                        <h1 class="font-display font-extrabold text-5xl sm:text-6xl xl:text-7xl tracking-tight text-white leading-[0.98]">
+                            E90 LCI
+                            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-300 to-gray-500 mt-2">
+                                03 DZ 320
+                            </span>
+                        </h1>
+                    </div>
+
+                    <p class="text-gray-400 text-base sm:text-lg leading-relaxed font-light">
+                        Zamansız çizgiler, keskin bakışlar ve her detayına sinmiş gerçek bir sürüş tutkusu. Senin gözünden, senin efsanen için hazırlanmış dijital vitrin.
+                    </p>
+
+                    <!-- Hızlı Aksiyonlar -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <a href="#kokpit" class="px-6 py-3.5 rounded-xl bg-white text-carbon font-display font-bold text-xs tracking-wider uppercase hover:bg-gray-200 transition-all flex items-center gap-2.5 shadow-[0_0_25px_rgba(255,255,255,0.15)]">
+                            <span class="w-2 h-2 rounded-full bg-mCrimson animate-ping"></span>
+                            <span>Marşa Bas</span>
+                        </a>
+                        <a href="#ozel-not" class="px-6 py-3.5 rounded-xl bg-surface hover:bg-elevated border border-white/15 text-white font-display font-semibold text-xs tracking-wider uppercase transition-all">
+                            Hediye Notunu Oku
+                        </a>
+                    </div>
+
+                    <!-- Mini Telemetri Şeridi -->
+                    <div class="grid grid-cols-3 gap-3 pt-6 border-t border-white/10">
+                        <div>
+                            <span class="block font-mono text-[10px] text-gray-500 uppercase">Kasa</span>
+                            <span class="font-mono text-xs sm:text-sm font-semibold text-gray-200">E90 LCI Sedan</span>
+                        </div>
+                        <div>
+                            <span class="block font-mono text-[10px] text-gray-500 uppercase">Renk Kodu</span>
+                            <span class="font-mono text-xs sm:text-sm font-semibold text-gray-200">Titansilber</span>
+                        </div>
+                        <div>
+                            <span class="block font-mono text-[10px] text-gray-500 uppercase">Paket</span>
+                            <span class="font-mono text-xs sm:text-sm font-semibold text-mSky">M-Sport</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Kolon: Çerçeveli Sinematik Vitrin Görseli (7 Kolon) -->
+                <div class="lg:col-span-7">
+                    <div class="relative rounded-3xl overflow-hidden border border-white/15 bg-surface shadow-[0_30px_80px_-20px_rgba(0,0,0,0.95)] group">
+                        <img 
+                            src="./images/sehir-gecesi.jpg" 
+                            onerror="this.src='https://placehold.co/1200x900/0E1015/E2E8F0?text=BMW+E90+03+DZ+320'"
+                            alt="BMW E90 03 DZ 320 Şehir Gecesi" 
+                            class="w-full h-[440px] sm:h-[580px] object-cover object-center transition-transform duration-1000 group-hover:scale-105"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-carbon/90 via-transparent to-carbon/20"></div>
+
+                        <!-- Üst Köşe Canlı Rozet -->
+                        <div class="absolute top-5 left-5 right-5 flex items-center justify-between">
+                            <span class="px-3 py-1.5 rounded-lg bg-carbon/75 backdrop-blur-md border border-white/10 font-mono text-[11px] text-gray-200">
+                                EDITION // 03 DZ 320
+                            </span>
+                            <span class="px-3 py-1.5 rounded-lg bg-carbon/75 backdrop-blur-md border border-white/10 font-mono text-[11px] text-mSky">
+                                ANGEL EYES LCI
+                            </span>
+                        </div>
+
+                        <!-- Alt Glassmorphism Telemetri Kartı -->
+                        <div class="absolute bottom-5 left-5 right-5 sm:left-6 sm:right-6 p-4 sm:p-5 rounded-2xl bg-carbon/80 backdrop-blur-xl border border-white/15 flex flex-wrap items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-1.5 h-8 rounded-full m-tri-line"></div>
+                                <div>
+                                    <div class="font-display font-bold text-sm sm:text-base text-white">Saf Sürüş Dinamiği</div>
+                                    <div class="font-mono text-[11px] text-gray-400">Bi-Xenon • M-Sport Aerodinamik • 18" M Jant</div>
+                                </div>
+                            </div>
+                            <a href="#galeri" class="text-xs font-mono text-mSky hover:text-white transition-colors flex items-center gap-1.5">
+                                <span>5 Kareyi İncele</span>
+                                <span>→</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. BÖLÜM 1: HİKAYE & KARAKTER (TIKLA-DÜZENLE ÖZELLİKLİ) -->
+    <section id="hikaye" class="py-20 sm:py-28 border-t border-white/[0.06] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Başlık & Düzenleme Anahtarı -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14 reveal-up">
+                <div>
+                    <span class="font-mono text-xs tracking-[0.25em] text-mSky uppercase">01 // HİKAYE & KARAKTER</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-2">
+                        Bir Otomobilden Fazlası
+                    </h2>
+                </div>
+                <button id="toggleStoryEditBtn" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-surface hover:bg-elevated border border-white/15 text-xs font-mono text-gray-200 flex items-center gap-2 transition-all">
+                    <svg class="w-4 h-4 text-mSky" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                    </svg>
+                    <span id="storyEditBtnLabel">Hikayeyi Düzenle</span>
+                </button>
+            </div>
+
+            <!-- Bento Grid: Görseller ve Düzenlenebilir Anı/Karakter Kartları -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Sol Büyük Görsel Kartı (Modern Mimari) -->
+                <div class="lg:col-span-5 editorial-card rounded-3xl overflow-hidden relative min-h-[420px] reveal-up group">
+                    <img 
+                        src="./images/modern-mimari.jpg" 
+                        onerror="this.src='https://placehold.co/800x1000/0E1015/E2E8F0?text=Modern+Mimari+E90'"
+                        alt="Gün Batımında Modern Mimari Önünde BMW E90" 
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/20 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6">
+                        <span class="font-mono text-[11px] text-mSky uppercase tracking-widest">ESTETİK & DURUŞ</span>
+                        <h3 class="font-display font-bold text-xl text-white mt-1">Gümüş Gövde, Keskin Hatlar</h3>
+                        <p class="text-xs text-gray-300 mt-1.5 leading-relaxed">
+                            Gün batımının sıcak ışıklarını metalik yüzeyinde yansıtan zamansız bir silüet.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sağ 3 Adet Düzenlenebilir Hikaye Kartı + Alt Yatay Görsel -->
+                <div class="lg:col-span-7 flex flex-col gap-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 reveal-up">
+                        <!-- Kart 1 -->
+                        <div class="editorial-card rounded-2xl p-6 flex flex-col justify-between">
+                            <div>
+                                <span class="font-mono text-xs text-mSky">01 // TUTKU</span>
+                                <h3 id="storyTitle1" class="story-editable font-display font-bold text-lg text-white mt-2 mb-3">Detaylara Verilen Değer</h3>
+                                <p id="storyDesc1" class="story-editable text-sm text-gray-400 leading-relaxed">
+                                    M-Sport ön tamponundan parlak siyah böbrek ızgaralarına, tertemiz jantlarından far çizgisine kadar her noktasında emeğin ve sevginin izi var.
+                                </p>
+                            </div>
+                            <div class="mt-5 pt-3 border-t border-white/5 font-mono text-[10px] text-gray-500">03 DZ 320 • ÖZEN</div>
+                        </div>
+
+                        <!-- Kart 2 -->
+                        <div class="editorial-card rounded-2xl p-6 flex flex-col justify-between">
+                            <div>
+                                <span class="font-mono text-xs text-mCobalt">02 // GECE SÜRÜŞLERİ</span>
+                                <h3 id="storyTitle2" class="story-editable font-display font-bold text-lg text-white mt-2 mb-3">Şehir Işıkları & Angel Eyes</h3>
+                                <p id="storyDesc2" class="story-editable text-sm text-gray-400 leading-relaxed">
+                                    Hava karardığında yanan ikonik Angel Eyes halkaları ve fonda çalan en sevdiğimiz şarkılarla uzayıp giden o huzurlu akşam yolculukları...
+                                </p>
+                            </div>
+                            <div class="mt-5 pt-3 border-t border-white/5 font-mono text-[10px] text-gray-500">03 DZ 320 • ANILAR</div>
+                        </div>
+
+                        <!-- Kart 3 -->
+                        <div class="editorial-card rounded-2xl p-6 flex flex-col justify-between">
+                            <div>
+                                <span class="font-mono text-xs text-mCrimson">03 // BAĞLILIK</span>
+                                <h3 id="storyTitle3" class="story-editable font-display font-bold text-lg text-white mt-2 mb-3">Sadece Bir Araba Değil</h3>
+                                <p id="storyDesc3" class="story-editable text-sm text-gray-400 leading-relaxed">
+                                    Park ettikten sonra dönüp bir kez daha bakma sebebi. Direksiyonuna geçtiğin her an yüzündeki o gülümsemenin en büyük ortağı.
+                                </p>
+                            </div>
+                            <div class="mt-5 pt-3 border-t border-white/5 font-mono text-[10px] text-gray-500">03 DZ 320 • EFSANE</div>
+                        </div>
+                    </div>
+
+                    <!-- Alt Geniş Görsel Kartı (Dağ Geçidi) -->
+                    <div class="editorial-card rounded-2xl overflow-hidden relative h-64 sm:h-72 reveal-up group">
+                        <img 
+                            src="./images/Sisler-Arasında-BMW.png" 
+                            onerror="this.src='https://placehold.co/1000x500/0E1015/E2E8F0?text=Dag+Gecidi+Performans'"
+                            alt="Sisli Dağ Geçidinde BMW E90" 
+                            class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-r from-carbon/90 via-carbon/45 to-transparent"></div>
+                        <div class="absolute inset-0 p-6 sm:p-8 flex flex-col justify-end max-w-md">
+                            <span class="font-mono text-[11px] text-mCrimson uppercase tracking-widest">YOL HAKİMİYETİ</span>
+                            <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-1">Virajların Gerçek Sahibi</h3>
+                            <p class="text-xs sm:text-sm text-gray-300 mt-1.5">
+                                Arkadan itişli E90 şasisinin kusursuz ağırlık dengesiyle her virajda saf sürüş keyfi.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. BÖLÜM 2: TEKNİK DETAYLAR & DONANIM MATRİSİ (320d / 320i SEÇİCİLİ & DÜZENLENEBİLİR) -->
+    <section id="teknik" class="py-20 sm:py-28 bg-surface/60 border-t border-white/[0.06] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Üst Başlık ve Motor Versiyonu Seçici -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 reveal-up">
+                <div>
+                    <span class="font-mono text-xs tracking-[0.25em] text-mCrimson uppercase">02 // TEKNİK VERİ & DONANIM</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-2">
+                        Mühendislik & Dış Paket
+                    </h2>
+                </div>
+
+                <!-- 320d / 320i Geçiş Anahtarı -->
+                <div class="inline-flex items-center p-1.5 rounded-xl bg-carbon border border-white/10 self-start">
+                    <button id="btnVariant320d" class="px-4 py-2 rounded-lg font-mono text-xs font-bold bg-white text-carbon transition-all">
+                        320d LCI (184 HP)
+                    </button>
+                    <button id="btnVariant320i" class="px-4 py-2 rounded-lg font-mono text-xs font-bold text-gray-400 hover:text-white transition-all">
+                        320i LCI (170 HP)
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Sol: Teknik Veri Tablosu (Spec Sheet - 5 Kolon) -->
+                <div class="lg:col-span-5 editorial-card rounded-3xl p-6 sm:p-8 reveal-up">
+                    <div class="flex items-center justify-between pb-5 mb-6 border-b border-white/10">
+                        <div>
+                            <span class="font-mono text-[11px] text-gray-400">MODEL KİMLİĞİ</span>
+                            <h3 id="specModelTitle" class="font-display font-bold text-xl text-white mt-0.5">BMW 320d E90 LCI</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded bg-mCobalt/20 border border-mCobalt/40 font-mono text-xs text-mSky">03 DZ 320</span>
+                    </div>
+
+                    <dl class="space-y-4 font-mono text-xs sm:text-sm">
+                        <div class="flex justify-between py-2.5 border-b border-white/[0.05]">
+                            <dt class="text-gray-400">Motor Tipi</dt>
+                            <dd id="specEngine" class="text-white font-semibold text-right">2.0L Turbo Dizel (N47)</dd>
+                        </div>
+                        <div class="flex justify-between py-2.5 border-b border-white/[0.05]">
+                            <dt class="text-gray-400">Maksimum Güç</dt>
+                            <dd id="specPower" class="text-mSky font-bold text-right">184 HP @ 4000 d/d</dd>
+                        </div>
+                        <div class="flex justify-between py-2.5 border-b border-white/[0.05]">
+                            <dt class="text-gray-400">Maksimum Tork</dt>
+                            <dd id="specTorque" class="text-white font-semibold text-right">380 Nm @ 1750 d/d</dd>
+                        </div>
+                        <div class="flex justify-between py-2.5 border-b border-white/[0.05]">
+                            <dt class="text-gray-400">Aktarma</dt>
+                            <dd class="text-white font-semibold text-right">Arkadan İtiş (RWD)</dd>
+                        </div>
+                        <div class="flex justify-between py-2.5 border-b border-white/[0.05]">
+                            <dt class="text-gray-400">0 - 100 km/s</dt>
+                            <dd id="specAccel" class="text-white font-semibold text-right">7.5 Saniye</dd>
+                        </div>
+                        <div class="flex justify-between py-2.5">
+                            <dt class="text-gray-400">Dış Boya</dt>
+                            <dd class="text-gray-200 font-semibold text-right">Titansilber Metallic (354)</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <!-- Sağ: Fotoğraflardaki Görsel Donanım Detayları (7 Kolon) -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 reveal-up">
+                    
+                    <div class="editorial-card rounded-2xl p-6 relative overflow-hidden">
+                        <div class="w-1 h-8 bg-mSky rounded-full mb-4"></div>
+                        <span class="font-mono text-[11px] text-gray-400 uppercase">AYDINLATMA İMZASI</span>
+                        <h4 class="font-display font-bold text-lg text-white mt-1 mb-2">LCI Angel Eyes & Bi-Xenon</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Gece sürüşlerinde keskin görüş sağlayan mercekli Bi-Xenon farlar, beyaz Angel Eyes gündüz halkaları ve yüksek parlaklıklı LED sis farları.
+                        </p>
+                    </div>
+
+                    <div class="editorial-card rounded-2xl p-6 relative overflow-hidden">
+                        <div class="w-1 h-8 bg-mCobalt rounded-full mb-4"></div>
+                        <span class="font-mono text-[11px] text-gray-400 uppercase">AERODİNAMİK PAKET</span>
+                        <h4 class="font-display font-bold text-lg text-white mt-1 mb-2">M-Sport Ön Tampon & Böbrekler</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Geniş hava girişli agresif M-Sport ön tampon ve gümüş gövdeyle kusursuz kontrast oluşturan parlak siyah (Gloss Black) böbrek ızgaralar.
+                        </p>
+                    </div>
+
+                    <div class="editorial-card rounded-2xl p-6 relative overflow-hidden">
+                        <div class="w-1 h-8 bg-mCrimson rounded-full mb-4"></div>
+                        <span class="font-mono text-[11px] text-gray-400 uppercase">JANT & DURUŞ</span>
+                        <h4 class="font-display font-bold text-lg text-white mt-1 mb-2">18" Çift Kollu M-Style Jantlar</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Çamurlukları ideal şekilde dolduran sportif duruş, çift renkli (elmas kesim & koyu gri) 18 inç M jantlar ve yola oturan ağırlık merkezi.
+                        </p>
+                    </div>
+
+                    <div class="editorial-card rounded-2xl p-6 relative overflow-hidden">
+                        <div class="w-1 h-8 bg-white rounded-full mb-4"></div>
+                        <span class="font-mono text-[11px] text-gray-400 uppercase">ÖZEL DETAYLAR</span>
+                        <h4 class="font-display font-bold text-lg text-white mt-1 mb-2">Siyah Ayna Kapakları & Sunroof</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            M-tarzı parlak siyah yan ayna kapakları, koyu renkli cam filmi ve kabin içine ferahlık katan elektrikli cam sunroof.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. BÖLÜM 3: İNTERAKTİF KOKPİT — START/STOP, GAZ TEPKİSİ & FAR SİMÜLATÖRÜ -->
+    <section id="kokpit" class="py-20 sm:py-28 border-t border-white/[0.06] relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal-up">
+                <span class="font-mono text-xs tracking-[0.25em] text-mSky uppercase">03 // İNTERAKTİF KOKPİT</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-2 mb-3">
+                    03 DZ 320 Kontrol Merkezi
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base">
+                    Motoru çalıştır, Angel Eyes farları yak ve gaz pedalına basarak devir saatini yükselt.
+                </p>
+            </div>
+
+            <!-- Kokpit Konsolu Grid -->
+            <div id="cockpitFrame" class="editorial-card rounded-3xl p-5 sm:p-8 lg:p-10 border border-white/15 reveal-up">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    
+                    <!-- Sol: Canlı Görsel Sahnesi (Endüstriyel Gece Fotoğrafı + Gerçekçi Far Parlama Katmanları - 7 Kolon) -->
+                    <div class="lg:col-span-7 relative rounded-2xl overflow-hidden border border-white/10 bg-carbon">
+                        <img 
+                            src="./images/BMW-Melek-Gözleri.png" 
+                            onerror="this.src='https://placehold.co/1000x750/07080A/E2E8F0?text=03+DZ+320+Gece+Sahnesi'"
+                            alt="03 DZ 320 Gece Kokpit Görünümü" 
+                            id="cockpitCarImg"
+                            class="w-full h-[320px] sm:h-[430px] object-cover object-center transition-all duration-700 brightness-75"
+                        >
+
+                        <!-- İnteraktif Angel Eyes & Sis Farı Parlama Efektleri (Fotoğraftaki far konumlarına hizalı) -->
+                        <!-- Sol Ön Far (Görselde sağda kalan far) -->
+                        <div id="flareHeadRight" class="headlight-flare opacity-0 scale-75 absolute w-24 h-24 sm:w-32 sm:h-32 rounded-full pointer-events-none" style="top: 52%; left: 32%;"></div>
+                        <!-- Sağ Ön Far (Görselde solda kalan far) -->
+                        <div id="flareHeadLeft" class="headlight-flare opacity-0 scale-75 absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full pointer-events-none" style="top: 52%; left: 10%;"></div>
+                        <!-- Sis Farları -->
+                        <div id="flareFogRight" class="foglight-flare opacity-0 scale-75 absolute w-24 h-24 sm:w-28 sm:h-28 rounded-full pointer-events-none" style="top: 63%; left: 34%;"></div>
+                        <div id="flareFogLeft" class="foglight-flare opacity-0 scale-75 absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full pointer-events-none" style="top: 61%; left: 7%;"></div>
+
+                        <!-- Üst Bilgi Şeridi -->
+                        <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+                            <span id="liveTelemetryBadge" class="px-3 py-1 rounded-md bg-carbon/85 backdrop-blur-md border border-white/10 font-mono text-[11px] text-gray-400">
+                                STANDBY // KONTAK KAPALI
+                            </span>
+                            <button id="toggleLightsBtn" class="px-3.5 py-1.5 rounded-lg bg-carbon/85 hover:bg-white hover:text-carbon backdrop-blur-md border border-white/15 font-mono text-[11px] text-white transition-all flex items-center gap-2">
+                                <span id="lightBtnDot" class="w-2 h-2 rounded-full bg-gray-500"></span>
+                                <span>ANGEL EYES: KAPALI</span>
+                            </button>
+                        </div>
+
+                        <!-- Alt Dijital Gösterge Paneli (RPM & Hız) -->
+                        <div class="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-carbon/85 backdrop-blur-xl border border-white/10">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-baseline gap-2">
+                                    <span id="digitalRpm" class="font-mono text-2xl sm:text-3xl font-bold text-white">0</span>
+                                    <span class="font-mono text-xs text-gray-400">RPM</span>
+                                </div>
+                                <div class="flex items-baseline gap-2">
+                                    <span id="digitalSpeed" class="font-mono text-xl sm:text-2xl font-bold text-mSky">0</span>
+                                    <span class="font-mono text-xs text-gray-400">KM/H</span>
+                                </div>
+                            </div>
+                            <!-- Devir Çubuğu -->
+                            <div class="w-full h-2.5 bg-black rounded-full overflow-hidden p-[1px] border border-white/10">
+                                <div id="cockpitRpmBar" class="h-full w-0 rounded-full bg-gradient-to-r from-mSky via-mCobalt to-mCrimson transition-all duration-100"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sağ: BMW Engine Start/Stop Butonu & Gaz Pedalı (5 Kolon) -->
+                    <div class="lg:col-span-5 flex flex-col items-center justify-center text-center space-y-8 py-4">
+                        
+                        <div>
+                            <span class="font-mono text-[11px] tracking-[0.2em] text-gray-400 uppercase">KEYLESS IGNITION SYSTEM</span>
+                            <h3 class="font-display font-bold text-xl text-white mt-1">Motoru Ateşle</h3>
+                        </div>
+
+                        <!-- Gerçekçi BMW E90 Start/Stop Düğmesi -->
+                        <button id="ignitionBtn" class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-gradient-to-b from-gray-600 via-gray-800 to-black p-2 shadow-[0_15px_35px_rgba(0,0,0,0.9)] active:scale-95 transition-transform group focus:outline-none">
+                            <div class="w-full h-full rounded-full border-2 border-gray-400/40 bg-gradient-to-b from-[#1A1D24] to-[#0A0B0E] flex flex-col items-center justify-center">
+                                <span id="ignitionLed" class="w-7 h-1 rounded-full bg-gray-600 mb-2.5 transition-all duration-300"></span>
+                                <span class="font-display font-extrabold text-sm sm:text-base tracking-widest text-gray-200 group-hover:text-white">START</span>
+                                <span class="font-display font-extrabold text-sm sm:text-base tracking-widest text-gray-200 group-hover:text-white">STOP</span>
+                                <span class="font-mono text-[9px] tracking-[0.25em] text-gray-500 mt-1">ENGINE</span>
+                            </div>
+                        </button>
+
+                        <!-- Gaz Pedalı (Rev) Butonu -->
+                        <div class="w-full max-w-xs space-y-2.5">
+                            <button id="throttleBtn" disabled class="w-full py-4 px-6 rounded-xl bg-surface border border-white/15 font-display font-bold text-xs sm:text-sm tracking-widest uppercase text-gray-500 transition-all disabled:opacity-40 disabled:cursor-not-allowed enabled:text-white enabled:hover:bg-mCrimson enabled:hover:border-mCrimson enabled:active:scale-95 shadow-lg">
+                                Gaz Ver (Rev)
+                            </button>
+                            <p class="font-mono text-[11px] text-gray-500">
+                                Motor çalışırken basılı tutarak devir yükselt
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 6. BÖLÜM 4: SİNEMATİK GALERİ (ASİMETRİK DERGİ DÜZENİ + LIGHTBOX) -->
+    <section id="galeri" class="py-20 sm:py-28 bg-surface/60 border-t border-white/[0.06]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14 reveal-up">
+                <div>
+                    <span class="font-mono text-xs tracking-[0.25em] text-mCobalt uppercase">04 // VİTRİN KOLEKSİYONU</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-2">
+                        Sinematik Kareler
+                    </h2>
+                </div>
+                <p class="text-sm text-gray-400 max-w-md">
+                    03 DZ 320'nin 5 farklı atmosferdeki özel çekimleri. Tam ekran incelemek için görsellere dokun.
+                </p>
+            </div>
+
+            <!-- 5 Görselli Bento/Asimetrik Galeri -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                
+                <!-- 1. Kare: Şehir Gecesi (7 Kolon) -->
+                <div class="gallery-trigger md:col-span-7 relative rounded-2xl overflow-hidden border border-white/10 h-[340px] sm:h-[420px] cursor-pointer group reveal-up"
+                     data-img="watermarked_img_8879365544148531991.jpg"
+                     data-tag="01 // ŞEHİR GECESİ"
+                     data-title="Alacakaranlıkta Köprü & Şehir Işıkları"
+                     data-caption="Islak asfalt üzerindeki ışık yansımalarıyla 03 DZ 320'nin gece silüeti.">
+                    <img src="./images/sehir-gecesi.jpg" alt="Şehir Gecesi" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-carbon/90 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+                        <div>
+                            <span class="font-mono text-[10px] text-mSky uppercase">01 // ŞEHİR GECESİ</span>
+                            <h3 class="font-display font-bold text-lg sm:text-xl text-white">Köprü & Gökdelenler</h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-lg bg-white/10 backdrop-blur-md text-xs font-mono text-white">Büyüt ↗</span>
+                    </div>
+                </div>
+
+                <!-- 2. Kare: Modern Mimari (5 Kolon) -->
+                <div class="gallery-trigger md:col-span-5 relative rounded-2xl overflow-hidden border border-white/10 h-[340px] sm:h-[420px] cursor-pointer group reveal-up"
+                     data-img="watermarked_img_9179320352399707580.jpg"
+                     data-tag="02 // MODERN MİMARİ"
+                     data-title="Gün Batımı & Cam Cepheler"
+                     data-caption="Altın saatlerde modern mimari çizgilerle buluşan gümüş metalik gövde.">
+                    <img src="./images/modern-mimari.jpg" alt="Modern Mimari" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-carbon/90 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+                        <div>
+                            <span class="font-mono text-[10px] text-mSky uppercase">02 // MODERN MİMARİ</span>
+                            <h3 class="font-display font-bold text-lg sm:text-xl text-white">Gün Batımı Yansımaları</h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-lg bg-white/10 backdrop-blur-md text-xs font-mono text-white">Büyüt ↗</span>
+                    </div>
+                </div>
+
+                <!-- 3. Kare: Endüstriyel Gece (4 Kolon) -->
+                <div class="gallery-trigger md:col-span-4 relative rounded-2xl overflow-hidden border border-white/10 h-[320px] sm:h-[380px] cursor-pointer group reveal-up"
+                     data-img="watermarked_img_17626777371560758443.jpg"
+                     data-tag="03 // ENDÜSTRİYEL GECE"
+                     data-title="Neon Işıklar & Islak Zemin"
+                     data-caption="Karanlık fabrika dokusu önünde agresif M-Sport duruşu.">
+                    <img src="./images/endustirel.jpg" alt="Endüstriyel Gece" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-carbon/90 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+                        <div>
+                            <span class="font-mono text-[10px] text-mCrimson uppercase">03 // GECE MODU</span>
+                            <h3 class="font-display font-bold text-lg text-white">Endüstriyel Atmosfer</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/10 backdrop-blur-md text-xs font-mono text-white">↗</span>
+                    </div>
+                </div>
+
+                <!-- 4. Kare: Dağ Geçidi (4 Kolon) -->
+                <div class="gallery-trigger md:col-span-4 relative rounded-2xl overflow-hidden border border-white/10 h-[320px] sm:h-[380px] cursor-pointer group reveal-up"
+                     data-img="watermarked_img_6870530408098923397.jpg"
+                     data-tag="04 // DAĞ GEÇİDİ"
+                     data-title="Sisli Zirveler & Keskin Virajlar"
+                     data-caption="Bulutların arasında sürüş dinamiğinin zirvesi.">
+                    <img src="./images/dag-gecidi.jpg" alt="Dağ Geçidi" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-carbon/90 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+                        <div>
+                            <span class="font-mono text-[10px] text-mSky uppercase">04 // PERFORMANS</span>
+                            <h3 class="font-display font-bold text-lg text-white">Sisli Dağ Yolu</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/10 backdrop-blur-md text-xs font-mono text-white">↗</span>
+                    </div>
+                </div>
+
+                <!-- 5. Kare: Sahil Yolu (4 Kolon) -->
+                <div class="gallery-trigger md:col-span-4 relative rounded-2xl overflow-hidden border border-white/10 h-[320px] sm:h-[380px] cursor-pointer group reveal-up"
+                     data-img="watermarked_img_10061082087747791387.jpg"
+                     data-tag="05 // SAHİL YOLU"
+                     data-title="Kıyı Şeridinde Akşamüstü"
+                     data-caption="Ufukta kızıllık ve deniz manzarası eşliğinde huzurlu bir mola.">
+                    <img src="./images/sahil-yolu.jpg" alt="Sahil Yolu" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-carbon/90 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+                        <div>
+                            <span class="font-mono text-[10px] text-mSky uppercase">05 // SAHİL YOLU</span>
+                            <h3 class="font-display font-bold text-lg text-white">Ufuk & Deniz Esintisi</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/10 backdrop-blur-md text-xs font-mono text-white">↗</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. BÖLÜM 5: SANA ÖZEL HEDİYE NOTU (BMW INDIVIDUAL SERTİFİKA KARTI) -->
+    <section id="ozel-not" class="py-24 sm:py-32 relative border-t border-white/[0.06]">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal-up">
+            
+            <!-- Metalik / Individual Çerçeve -->
+            <div class="certificate-border p-[1.5px] rounded-3xl shadow-[0_30px_90px_-20px_rgba(0,102,177,0.35)]">
+                <div class="bg-carbon rounded-[22.5px] p-7 sm:p-12 lg:p-16 relative overflow-hidden">
+                    
+                    <!-- Üst Sertifika Başlığı -->
+                    <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-white/10">
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-4 w-6 rounded-[3px] overflow-hidden">
+                                <span class="w-1/3 bg-mSky"></span>
+                                <span class="w-1/3 bg-mCobalt"></span>
+                                <span class="w-1/3 bg-mCrimson"></span>
+                            </div>
+                            <span class="font-mono text-xs tracking-[0.2em] text-gray-300 uppercase">BMW INDIVIDUAL • ÖZEL SERTİFİKA</span>
+                        </div>
+                        <span id="certDateDisplay" class="font-mono text-xs text-gray-400">2026 • 03 DZ 320</span>
+                    </div>
+
+                    <!-- Mektup İçeriği -->
+                    <div class="space-y-6">
+                        <h2 id="certHeadingDisplay" class="font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight">
+                            Senin tutkun, senin efsanen...
+                        </h2>
+
+                        <p id="certBodyDisplay" class="text-gray-300 text-base sm:text-lg font-light leading-relaxed">
+                            "Arabana olan sevgini, ona ne kadar özenle baktığını ve direksiyonuna geçtiğindeki o çocuksu mutluluğu izlemek benim için dünyadaki en güzel şeylerden biri. 03 DZ 320 ile birlikte çıkacağımız nice güzel yollara, kahkahalarla dolu gece sürüşlerine ve unutulmaz anılara... İyi ki varsın sevgilim!"
+                        </p>
+                    </div>
+
+                    <!-- Alt İmza & Özelleştir Butonu -->
+                    <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="block font-mono text-[10px] text-gray-500 uppercase tracking-widest">ARMAĞAN EDEN</span>
+                            <span id="certSenderDisplay" class="font-display font-bold text-base sm:text-lg text-mSky mt-0.5 block">
+                                Seni Çok Seven Sevgilin
+                            </span>
+                        </div>
+
+                        <button id="openCertEditorBtn" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-surface hover:bg-elevated border border-white/15 text-xs font-mono text-gray-200 flex items-center gap-2 transition-all">
+                            <svg class="w-3.5 h-3.5 text-mSky" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                            </svg>
+                            <span>Notu Özelleştir</span>
+                        </button>
+                    </div>
+
+                    <!-- Düzenleme Formu (Açılır Kapanır) -->
+                    <div id="certEditorDrawer" class="hidden mt-8 pt-8 border-t border-white/10 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-mono text-[11px] text-gray-400 mb-1.5">Başlık</label>
+                                <input type="text" id="inputCertHeading" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-white/15 text-sm text-white focus:outline-none focus:border-mSky" value="Senin tutkun, senin efsanen...">
+                            </div>
+                            <div>
+                                <label class="block font-mono text-[11px] text-gray-400 mb-1.5">Tarih / Not Etiketi</label>
+                                <input type="text" id="inputCertDate" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-white/15 text-sm text-white focus:outline-none focus:border-mSky" value="2026 • 03 DZ 320">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-mono text-[11px] text-gray-400 mb-1.5">Kişisel Mesajın</label>
+                            <textarea id="inputCertBody" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-white/15 text-sm text-white focus:outline-none focus:border-mSky">Arabana olan sevgini, ona ne kadar özenle baktığını ve direksiyonuna geçtiğindeki o çocuksu mutluluğu izlemek benim için dünyadaki en güzel şeylerden biri. 03 DZ 320 ile birlikte çıkacağımız nice güzel yollara, kahkahalarla dolu gece sürüşlerine ve unutulmaz anılara... İyi ki varsın sevgilim!</textarea>
+                        </div>
+                        <div>
+                            <label class="block font-mono text-[11px] text-gray-400 mb-1.5">İmzan</label>
+                            <input type="text" id="inputCertSender" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-white/15 text-sm text-white focus:outline-none focus:border-mSky" value="Seni Çok Seven Sevgilin">
+                        </div>
+                        <div class="flex justify-end gap-3 pt-2">
+                            <button id="cancelCertEditBtn" class="px-4 py-2 rounded-lg text-xs font-mono text-gray-400 hover:text-white">İptal</button>
+                            <button id="saveCertEditBtn" class="px-5 py-2.5 rounded-xl bg-mCobalt hover:bg-mSky text-white text-xs font-mono font-bold transition-colors">Kaydet & Mühürle</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-10 border-t border-white/[0.06] bg-carbon">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-gray-500">
+            <div class="flex items-center gap-2.5">
+                <span class="text-gray-300 font-bold">TR | 03 DZ 320</span>
+                <span>•</span>
+                <span>BMW 3 SERİSİ E90 LCI</span>
+            </div>
+            <div>Özel olarak tasarlandı & kodlandı.</div>
+        </div>
+    </footer>
+
+    <!-- TAM EKRAN GALERİ LIGHTBOX -->
+    <div id="editorialLightbox" class="fixed inset-0 z-50 hidden bg-carbon/95 backdrop-blur-2xl flex items-center justify-center p-4 sm:p-8">
+        <button id="lbClose" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors" aria-label="Kapat">✕</button>
+        <button id="lbPrev" class="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors" aria-label="Önceki">‹</button>
+        <button id="lbNext" class="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors" aria-label="Sonraki">›</button>
+
+        <div class="max-w-5xl w-full flex flex-col items-center text-center">
+            <img id="lbImage" src="" alt="Tam Ekran BMW" class="max-h-[74vh] w-auto rounded-2xl object-contain border border-white/15 shadow-2xl">
+            <div class="mt-5 max-w-xl">
+                <span id="lbTag" class="font-mono text-[11px] text-mSky uppercase"></span>
+                <h3 id="lbTitle" class="font-display font-bold text-xl text-white mt-1"></h3>
+                <p id="lbCaption" class="text-sm text-gray-400 mt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- BİLDİRİM TOAST -->
+    <div id="statusToast" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 transition-all duration-300 bg-elevated border border-mSky/40 text-white px-5 py-3 rounded-xl shadow-2xl font-mono text-xs flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-mSky"></span>
+        <span id="statusToastText">Değişiklikler kaydedildi.</span>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Toast Mesaj Yardımcısı
+            const statusToast = document.getElementById('statusToast');
+            const statusToastText = document.getElementById('statusToastText');
+            function notify(text) {
+                statusToastText.textContent = text;
+                statusToast.classList.remove('translate-y-24', 'opacity-0');
+                setTimeout(() => {
+                    statusToast.classList.add('translate-y-24', 'opacity-0');
+                }, 2800);
+            }
+
+            // 1. Mobil Navigasyon
+            const mobileNavToggle = document.getElementById('mobileNavToggle');
+            const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+            mobileNavToggle.addEventListener('click', () => mobileNavDrawer.classList.toggle('hidden'));
+            document.querySelectorAll('.mobile-nav-item').forEach(link => {
+                link.addEventListener('click', () => mobileNavDrawer.classList.add('hidden'));
+            });
+
+            // 2. Scroll Reveal Animasyonları
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('in-view');
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+
+            // 3. Düzenlenebilir Hikaye Kartları (Tıkla-Düzenle + LocalStorage)
+            const toggleStoryEditBtn = document.getElementById('toggleStoryEditBtn');
+            const storyEditBtnLabel = document.getElementById('storyEditBtnLabel');
+            const editableStoryEls = document.querySelectorAll('.story-editable');
+            let isStoryEditing = false;
+
+            // Kayıtlı hikaye varsa yükle
+            try {
+                const savedStory = JSON.parse(localStorage.getItem('e90_03dz320_story'));
+                if (savedStory) {
+                    editableStoryEls.forEach(el => {
+                        if (savedStory[el.id]) el.textContent = savedStory[el.id];
+                    });
+                }
+            } catch (e) {}
+
+            toggleStoryEditBtn.addEventListener('click', () => {
+                isStoryEditing = !isStoryEditing;
+                if (isStoryEditing) {
+                    storyEditBtnLabel.textContent = 'Hikayeyi Kaydet';
+                    toggleStoryEditBtn.classList.add('border-mSky', 'text-mSky');
+                    editableStoryEls.forEach(el => {
+                        el.setAttribute('contenteditable', 'true');
+                        el.classList.add('bg-white/5', 'p-2', 'rounded-lg', 'outline-none', 'ring-1', 'ring-mSky/40');
+                    });
+                    notify('Kartlardaki metinlere tıklayıp düzenleyebilirsin.');
+                } else {
+                    storyEditBtnLabel.textContent = 'Hikayeyi Düzenle';
+                    toggleStoryEditBtn.classList.remove('border-mSky', 'text-mSky');
+                    const dataToSave = {};
+                    editableStoryEls.forEach(el => {
+                        el.removeAttribute('contenteditable');
+                        el.classList.remove('bg-white/5', 'p-2', 'rounded-lg', 'outline-none', 'ring-1', 'ring-mSky/40');
+                        dataToSave[el.id] = el.textContent.trim();
+                    });
+                    try {
+                        localStorage.setItem('e90_03dz320_story', JSON.stringify(dataToSave));
+                    } catch (e) {}
+                    notify('Hikaye kartları kaydedildi!');
+                }
+            });
+
+            // 4. Teknik Veri 320d / 320i Seçici
+            const btn320d = document.getElementById('btnVariant320d');
+            const btn320i = document.getElementById('btnVariant320i');
+            const specModelTitle = document.getElementById('specModelTitle');
+            const specEngine = document.getElementById('specEngine');
+            const specPower = document.getElementById('specPower');
+            const specTorque = document.getElementById('specTorque');
+            const specAccel = document.getElementById('specAccel');
+
+            btn320d.addEventListener('click', () => {
+                btn320d.className = 'px-4 py-2 rounded-lg font-mono text-xs font-bold bg-white text-carbon transition-all';
+                btn320i.className = 'px-4 py-2 rounded-lg font-mono text-xs font-bold text-gray-400 hover:text-white transition-all';
+                specModelTitle.textContent = 'BMW 320d E90 LCI';
+                specEngine.textContent = '2.0L Turbo Dizel (N47)';
+                specPower.textContent = '184 HP @ 4000 d/d';
+                specTorque.textContent = '380 Nm @ 1750 d/d';
+                specAccel.textContent = '7.5 Saniye';
+            });
+
+            btn320i.addEventListener('click', () => {
+                btn320i.className = 'px-4 py-2 rounded-lg font-mono text-xs font-bold bg-white text-carbon transition-all';
+                btn320d.className = 'px-4 py-2 rounded-lg font-mono text-xs font-bold text-gray-400 hover:text-white transition-all';
+                specModelTitle.textContent = 'BMW 320i E90 LCI';
+                specEngine.textContent = '2.0L Atmosferik Benzin (N43)';
+                specPower.textContent = '170 HP @ 6700 d/d';
+                specTorque.textContent = '210 Nm @ 4250 d/d';
+                specAccel.textContent = '8.2 Saniye';
+            });
+
+            // 5. İnteraktif Kokpit: Web Audio API Motor Sesi + Start/Stop + Far Parlama Simülatörü
+            const ignitionBtn = document.getElementById('ignitionBtn');
+            const ignitionLed = document.getElementById('ignitionLed');
+            const throttleBtn = document.getElementById('throttleBtn');
+            const toggleLightsBtn = document.getElementById('toggleLightsBtn');
+            const lightBtnDot = document.getElementById('lightBtnDot');
+            const digitalRpm = document.getElementById('digitalRpm');
+            const digitalSpeed = document.getElementById('digitalSpeed');
+            const cockpitRpmBar = document.getElementById('cockpitRpmBar');
+            const liveTelemetryBadge = document.getElementById('liveTelemetryBadge');
+            const cockpitFrame = document.getElementById('cockpitFrame');
+            const cockpitCarImg = document.getElementById('cockpitCarImg');
+
+            const navStatusDot = document.getElementById('navStatusDot');
+            const navStatusLabel = document.getElementById('navStatusLabel');
+
+            const flares = [
+                document.getElementById('flareHeadRight'),
+                document.getElementById('flareHeadLeft'),
+                document.getElementById('flareFogRight'),
+                document.getElementById('flareFogLeft')
+            ];
+
+            let engineOn = false;
+            let lightsOn = false;
+            let currentRpm = 0;
+            let targetRpm = 0;
+            let audioCtx = null;
+            let oscMain = null;
+            let oscSub = null;
+            let filterNode = null;
+            let gainNode = null;
+
+            function setHeadlights(state) {
+                lightsOn = state;
+                if (lightsOn) {
+                    cockpitCarImg.classList.replace('brightness-75', 'brightness-105');
+                    flares.forEach(f => {
+                        f.classList.remove('opacity-0', 'scale-75');
+                        f.classList.add('opacity-100', 'scale-100');
+                    });
+                    toggleLightsBtn.querySelector('span:last-child').textContent = 'ANGEL EYES: AÇIK';
+                    lightBtnDot.classList.replace('bg-gray-500', 'bg-mSky');
+                    lightBtnDot.classList.add('shadow-[0_0_8px_#009ADA]');
+                } else {
+                    cockpitCarImg.classList.replace('brightness-105', 'brightness-75');
+                    flares.forEach(f => {
+                        f.classList.add('opacity-0', 'scale-75');
+                        f.classList.remove('opacity-100', 'scale-100');
+                    });
+                    toggleLightsBtn.querySelector('span:last-child').textContent = 'ANGEL EYES: KAPALI';
+                    lightBtnDot.classList.replace('bg-mSky', 'bg-gray-500');
+                    lightBtnDot.classList.remove('shadow-[0_0_8px_#009ADA]');
+                }
+            }
+
+            toggleLightsBtn.addEventListener('click', () => setHeadlights(!lightsOn));
+
+            function initWebAudioEngine() {
+                try {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                    oscMain = audioCtx.createOscillator();
+                    oscSub = audioCtx.createOscillator();
+                    filterNode = audioCtx.createBiquadFilter();
+                    gainNode = audioCtx.createGain();
+
+                    oscMain.type = 'sawtooth';
+                    oscSub.type = 'triangle';
+                    oscMain.frequency.value = 36;
+                    oscSub.frequency.value = 18;
+
+                    filterNode.type = 'lowpass';
+                    filterNode.frequency.value = 130;
+
+                    gainNode.gain.value = 0.08;
+
+                    oscMain.connect(filterNode);
+                    oscSub.connect(filterNode);
+                    filterNode.connect(gainNode);
+                    gainNode.connect(audioCtx.destination);
+
+                    oscMain.start();
+                    oscSub.start();
+                } catch (e) {}
+            }
+
+            function stopWebAudioEngine() {
+                if (audioCtx) {
+                    try {
+                        oscMain.stop();
+                        oscSub.stop();
+                        audioCtx.close();
+                    } catch (e) {}
+                    audioCtx = null;
+                }
+            }
+
+            // Telemetri Döngüsü
+            setInterval(() => {
+                currentRpm += (targetRpm - currentRpm) * 0.14;
+                if (Math.abs(targetRpm - currentRpm) < 4) currentRpm = targetRpm;
+
+                const roundedRpm = Math.round(currentRpm);
+                digitalRpm.textContent = roundedRpm;
+                cockpitRpmBar.style.width = `${Math.min(100, (roundedRpm / 7000) * 100)}%`;
+
+                // Simüle edilmiş hız göstergesi (Gaz verince yükselir)
+                const simSpeed = engineOn && roundedRpm > 1200 ? Math.round(((roundedRpm - 850) / 6000) * 165) : 0;
+                digitalSpeed.textContent = simSpeed;
+
+                if (audioCtx && engineOn) {
+                    const baseFreq = 32 + (currentRpm / 7000) * 135;
+                    oscMain.frequency.setTargetAtTime(baseFreq, audioCtx.currentTime, 0.05);
+                    oscSub.frequency.setTargetAtTime(baseFreq * 0.5, audioCtx.currentTime, 0.05);
+                    filterNode.frequency.setTargetAtTime(110 + (currentRpm / 7000) * 750, audioCtx.currentTime, 0.05);
+                }
+            }, 35);
+
+            ignitionBtn.addEventListener('click', () => {
+                engineOn = !engineOn;
+                if (engineOn) {
+                    initWebAudioEngine();
+                    setHeadlights(true);
+                    throttleBtn.disabled = false;
+                    cockpitFrame.classList.add('engine-vibrating');
+                    ignitionLed.classList.replace('bg-gray-600', 'bg-emerald-400');
+                    ignitionLed.classList.add('shadow-[0_0_12px_#34d399]');
+                    liveTelemetryBadge.textContent = 'ACTIVE // MOTOR ÇALIŞIYOR';
+                    liveTelemetryBadge.classList.replace('text-gray-400', 'text-mSky');
+
+                    navStatusDot.classList.replace('bg-gray-600', 'bg-emerald-400');
+                    navStatusDot.classList.add('animate-pulse');
+                    navStatusLabel.textContent = 'MOTOR: ÇALIŞIYOR';
+                    navStatusLabel.classList.add('text-white');
+
+                    // Marş anında devir sıçraması
+                    targetRpm = 2100;
+                    setTimeout(() => {
+                        if (engineOn) targetRpm = 850;
+                    }, 600);
+                } else {
+                    stopWebAudioEngine();
+                    setHeadlights(false);
+                    throttleBtn.disabled = true;
+                    targetRpm = 0;
+                    cockpitFrame.classList.remove('engine-vibrating');
+                    ignitionLed.classList.replace('bg-emerald-400', 'bg-gray-600');
+                    ignitionLed.classList.remove('shadow-[0_0_12px_#34d399]');
+                    liveTelemetryBadge.textContent = 'STANDBY // KONTAK KAPALI';
+                    liveTelemetryBadge.classList.replace('text-mSky', 'text-gray-400');
+
+                    navStatusDot.classList.replace('bg-emerald-400', 'bg-gray-600');
+                    navStatusDot.classList.remove('animate-pulse');
+                    navStatusLabel.textContent = 'MOTOR: KAPALI';
+                    navStatusLabel.classList.remove('text-white');
+                }
+            });
+
+            const pressGas = () => {
+                if (!engineOn) return;
+                targetRpm = 6500;
+                liveTelemetryBadge.textContent = 'SPORT+ // YÜKSEK DEVİR';
+                liveTelemetryBadge.classList.replace('text-mSky', 'text-mCrimson');
+            };
+            const releaseGas = () => {
+                if (!engineOn) return;
+                targetRpm = 850;
+                liveTelemetryBadge.textContent = 'ACTIVE // MOTOR ÇALIŞIYOR';
+                liveTelemetryBadge.classList.replace('text-mCrimson', 'text-mSky');
+            };
+
+            throttleBtn.addEventListener('mousedown', pressGas);
+            throttleBtn.addEventListener('mouseup', releaseGas);
+            throttleBtn.addEventListener('mouseleave', releaseGas);
+            throttleBtn.addEventListener('touchstart', (e) => { e.preventDefault(); pressGas(); });
+            throttleBtn.addEventListener('touchend', (e) => { e.preventDefault(); releaseGas(); });
+
+            // 6. Sinematik Galeri Lightbox
+            const galleryTriggers = Array.from(document.querySelectorAll('.gallery-trigger'));
+            const editorialLightbox = document.getElementById('editorialLightbox');
+            const lbImage = document.getElementById('lbImage');
+            const lbTag = document.getElementById('lbTag');
+            const lbTitle = document.getElementById('lbTitle');
+            const lbCaption = document.getElementById('lbCaption');
+            let activeLbIndex = 0;
+
+            function showLightbox(idx) {
+                activeLbIndex = idx;
+                const item = galleryTriggers[activeLbIndex];
+                lbImage.src = item.dataset.img;
+                lbTag.textContent = item.dataset.tag;
+                lbTitle.textContent = item.dataset.title;
+                lbCaption.textContent = item.dataset.caption;
+                editorialLightbox.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function hideLightbox() {
+                editorialLightbox.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+
+            galleryTriggers.forEach((el, idx) => el.addEventListener('click', () => showLightbox(idx)));
+            document.getElementById('lbClose').addEventListener('click', hideLightbox);
+            document.getElementById('lbNext').addEventListener('click', () => showLightbox((activeLbIndex + 1) % galleryTriggers.length));
+            document.getElementById('lbPrev').addEventListener('click', () => showLightbox((activeLbIndex - 1 + galleryTriggers.length) % galleryTriggers.length));
+            editorialLightbox.addEventListener('click', (e) => { if (e.target === editorialLightbox) hideLightbox(); });
+            document.addEventListener('keydown', (e) => {
+                if (editorialLightbox.classList.contains('hidden')) return;
+                if (e.key === 'Escape') hideLightbox();
+                if (e.key === 'ArrowRight') showLightbox((activeLbIndex + 1) % galleryTriggers.length);
+                if (e.key === 'ArrowLeft') showLightbox((activeLbIndex - 1 + galleryTriggers.length) % galleryTriggers.length);
+            });
+
+            // 7. Kişiselleştirilebilir Sertifika / Hediye Notu (LocalStorage)
+            const openCertEditorBtn = document.getElementById('openCertEditorBtn');
+            const certEditorDrawer = document.getElementById('certEditorDrawer');
+            const cancelCertEditBtn = document.getElementById('cancelCertEditBtn');
+            const saveCertEditBtn = document.getElementById('saveCertEditBtn');
+
+            const certHeadingDisplay = document.getElementById('certHeadingDisplay');
+            const certDateDisplay = document.getElementById('certDateDisplay');
+            const certBodyDisplay = document.getElementById('certBodyDisplay');
+            const certSenderDisplay = document.getElementById('certSenderDisplay');
+
+            const inputCertHeading = document.getElementById('inputCertHeading');
+            const inputCertDate = document.getElementById('inputCertDate');
+            const inputCertBody = document.getElementById('inputCertBody');
+            const inputCertSender = document.getElementById('inputCertSender');
+
+            try {
+                const savedCert = JSON.parse(localStorage.getItem('e90_03dz320_cert'));
+                if (savedCert) {
+                    certHeadingDisplay.textContent = savedCert.heading;
+                    certDateDisplay.textContent = savedCert.date;
+                    certBodyDisplay.textContent = `"${savedCert.body}"`;
+                    certSenderDisplay.textContent = savedCert.sender;
+
+                    inputCertHeading.value = savedCert.heading;
+                    inputCertDate.value = savedCert.date;
+                    inputCertBody.value = savedCert.body;
+                    inputCertSender.value = savedCert.sender;
+                }
+            } catch (e) {}
+
+            openCertEditorBtn.addEventListener('click', () => certEditorDrawer.classList.toggle('hidden'));
+            cancelCertEditBtn.addEventListener('click', () => certEditorDrawer.classList.add('hidden'));
+
+            saveCertEditBtn.addEventListener('click', () => {
+                const heading = inputCertHeading.value.trim() || 'Senin tutkun, senin efsanen...';
+                const date = inputCertDate.value.trim() || '2026 • 03 DZ 320';
+                const body = inputCertBody.value.trim() || 'Her kilometrede keyifle...';
+                const sender = inputCertSender.value.trim() || 'Seni Çok Seven Sevgilin';
+
+                certHeadingDisplay.textContent = heading;
+                certDateDisplay.textContent = date;
+                certBodyDisplay.textContent = `"${body}"`;
+                certSenderDisplay.textContent = sender;
+
+                try {
+                    localStorage.setItem('e90_03dz320_cert', JSON.stringify({ heading, date, body, sender }));
+                } catch (e) {}
+
+                certEditorDrawer.classList.add('hidden');
+                notify('Özel hediye sertifikan mühürlendi!');
+            });
+        });
+    </script>
+</body>
+</html>
